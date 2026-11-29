@@ -1,0 +1,20 @@
+services:
+  - type: worker
+    name: bihter-whatsapp-assistant
+    env: docker
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    plan: free
+    envVars:
+      - key: ASSISTANT_NAME
+        value: Bihter Assistant
+      - key: ASSISTANT_TIMEZONE
+        value: Europe/Istanbul
+      - key: WA_HEADLESS
+        value: "true"
+      - key: PLAN_HOUR
+        value: "8"
+      - key: EVENING_REPORT_HOUR
+        value: "22"
+      - key: HEALTH_PORT
+        value: "8080"

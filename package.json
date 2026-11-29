@@ -8,7 +8,10 @@
     "build": "tsc -b && vite build && npm ci --prefix todo && npm run build --prefix todo",
     "preview": "vite preview",
     "todo": "npm run dev --prefix todo",
-    "todo:build": "npm run build --prefix todo"
+    "todo:build": "npm run build --prefix todo",
+    "assistant:dev": "npm run dev --prefix assistant",
+    "assistant:build": "npm run build --prefix assistant",
+    "assistant:start": "npm run start --prefix assistant"
   },
   "dependencies": {
     "react": "^19.3.0",
