@@ -1,6 +1,9 @@
 import qrcode from "qrcode-terminal";
-import { Client, LocalAuth } from "whatsapp-web.js";
+import WhatsAppWebJs from "whatsapp-web.js";
+import type { Client as WhatsAppClient, Message } from "whatsapp-web.js";
 import { env } from "./config.js";
+
+const { Client, LocalAuth } = WhatsAppWebJs;
 
 export interface WhatsAppGateway {
   sendMessage(message: string): Promise<void>;
@@ -9,7 +12,7 @@ export interface WhatsAppGateway {
 }
 
 export class WhatsAppWebGateway implements WhatsAppGateway {
-  private readonly client: Client;
+  private readonly client: WhatsAppClient;
   private chatId = "";
 
   constructor() {
@@ -24,7 +27,7 @@ export class WhatsAppWebGateway implements WhatsAppGateway {
   }
 
   onMessage(handler: (body: string) => Promise<void>): void {
-    this.client.on("message", async (message) => {
+    this.client.on("message", async (message: Message) => {
       if (message.from !== this.chatId) return;
       await handler(message.body);
     });
@@ -32,7 +35,7 @@ export class WhatsAppWebGateway implements WhatsAppGateway {
 
   async init(): Promise<void> {
     this.chatId = `${env.ASSISTANT_PHONE}@c.us`;
-    this.client.on("qr", (qr) => qrcode.generate(qr, { small: true }));
+    this.client.on("qr", (qr: string) => qrcode.generate(qr, { small: true }));
     this.client.on("ready", () => {
       // no-op log hook for production startup visibility
       console.log("WhatsApp client ready");
