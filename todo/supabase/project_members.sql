@@ -18,7 +18,10 @@ returns boolean
 language sql
 stable
 as $$
-  select lower(coalesce(auth.jwt() ->> 'email', '')) = 'info@bihtergames.com'
+  select lower(coalesce(auth.jwt() ->> 'email', '')) in (
+    'info@bihtergames.com',
+    'admin@ai'
+  )
 $$;
 
 create or replace function public.is_project_member(pid uuid)

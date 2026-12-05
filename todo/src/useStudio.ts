@@ -32,15 +32,13 @@ import type {
   StaffRate,
   WorkLog,
 } from './types'
-import { isParkedProjectStatus, OWNER_EMAIL } from './types'
+import { isOwnerEmail, isParkedProjectStatus } from './types'
 import { todayDate } from './taskTime'
 
 async function currentUserIsOwner(): Promise<boolean> {
   if (!supabase) return false
   const { data } = await supabase.auth.getUser()
-  return (
-    (data.user?.email || '').toLowerCase() === OWNER_EMAIL.toLowerCase()
-  )
+  return isOwnerEmail(data.user?.email)
 }
 
 export type ProjectInput = {

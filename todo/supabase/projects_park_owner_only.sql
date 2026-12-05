@@ -1,4 +1,4 @@
--- Only info@bihtergames.com may set / clear on-hold or cancelled (run once)
+-- Only studio owners may set / clear on-hold or cancelled (run once)
 
 create or replace function public.enforce_project_park_owner()
 returns trigger
@@ -7,7 +7,7 @@ as $$
 begin
   if tg_op = 'INSERT' then
     if new.status in ('on-hold', 'cancelled')
-       and lower(coalesce(auth.jwt() ->> 'email', '')) <> 'info@bihtergames.com'
+       and not public.is_studio_owner()
     then
       raise exception 'Only studio owner can park or cancel projects';
     end if;
@@ -19,7 +19,7 @@ begin
        new.status in ('on-hold', 'cancelled')
        or old.status in ('on-hold', 'cancelled')
      )
-     and lower(coalesce(auth.jwt() ->> 'email', '')) <> 'info@bihtergames.com'
+     and not public.is_studio_owner()
   then
     raise exception 'Only studio owner can park, cancel, or resume projects';
   end if;

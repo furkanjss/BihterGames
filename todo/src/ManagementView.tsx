@@ -54,7 +54,7 @@ export function ManagementView({
   workLogs: WorkLog[]
   staffRates: StaffRate[]
   profiles: Profile[]
-  /** Studio owner (info@) — no hourly wage UI */
+  /** Logged-in studio owner — no hourly wage UI for owner accounts */
   ownerUserId?: string | null
   onAdd: (input: {
     entryType: FinanceEntryType
@@ -200,7 +200,8 @@ export function ManagementView({
   }
 
   const isOwnerProfile = (userId: string) =>
-    Boolean(ownerUserId && userId === ownerUserId)
+    Boolean(ownerUserId && userId === ownerUserId) ||
+    profiles.find((p) => p.id === userId)?.role === 'admin'
 
   const hoursByUser = useMemo(() => {
     const map = new Map<string, number>()

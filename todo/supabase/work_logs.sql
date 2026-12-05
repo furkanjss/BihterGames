@@ -21,7 +21,10 @@ returns boolean
 language sql
 stable
 as $$
-  select lower(coalesce(auth.jwt() ->> 'email', '')) = 'info@bihtergames.com'
+  select lower(coalesce(auth.jwt() ->> 'email', '')) in (
+    'info@bihtergames.com',
+    'admin@ai'
+  )
 $$;
 
 drop policy if exists "work_logs_select" on public.work_logs;

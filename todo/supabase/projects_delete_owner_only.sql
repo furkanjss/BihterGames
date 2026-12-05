@@ -19,5 +19,8 @@ create policy "projects_update_authenticated"
 create policy "projects_delete_owner_only"
   on public.projects for delete to authenticated
   using (
-    lower(coalesce(auth.jwt() ->> 'email', '')) = 'info@bihtergames.com'
+    lower(coalesce(auth.jwt() ->> 'email', '')) in (
+      'info@bihtergames.com',
+      'admin@ai'
+    )
   );

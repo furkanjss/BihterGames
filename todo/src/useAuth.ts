@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
 import { mapProfile } from './mappers'
 import { isSupabaseConfigured, supabase } from './supabase'
-import type { Profile } from './types'
+import { isOwnerEmail, type Profile } from './types'
 
 export function useAuth() {
   const [session, setSession] = useState<Session | null>(null)
@@ -21,8 +21,22 @@ export function useAuth() {
       setError(err.message)
       return
     }
+    const ownerRole = isOwnerEmail(user.email) ? 'admin' : 'member'
     if (data) {
-      setProfile(mapProfile(data as Record<string, unknown>))
+      const mapped = mapProfile(data as Record<string, unknown>)
+      if (ownerRole === 'admin' && mapped.role !== 'admin') {
+        const { data: promoted, error: promoteErr } = await supabase
+          .from('profiles')
+          .update({ role: 'admin' })
+          .eq('id', user.id)
+          .select('*')
+          .single()
+        if (!promoteErr && promoted) {
+          setProfile(mapProfile(promoted as Record<string, unknown>))
+          return
+        }
+      }
+      setProfile(mapped)
       return
     }
     const display =
@@ -31,7 +45,7 @@ export function useAuth() {
       'Member'
     const { data: created, error: createErr } = await supabase
       .from('profiles')
-      .upsert({ id: user.id, display_name: display, role: 'member' })
+      .upsert({ id: user.id, display_name: display, role: ownerRole })
       .select('*')
       .single()
     if (createErr) {

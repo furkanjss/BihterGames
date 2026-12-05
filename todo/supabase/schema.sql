@@ -35,7 +35,13 @@ begin
   values (
     new.id,
     coalesce(new.raw_user_meta_data->>'display_name', split_part(new.email, '@', 1)),
-    'member'
+    case
+      when lower(coalesce(new.email, '')) in (
+        'info@bihtergames.com',
+        'admin@ai'
+      ) then 'admin'
+      else 'member'
+    end
   );
   return new;
 end;
@@ -90,7 +96,10 @@ create policy "projects_update_authenticated"
 create policy "projects_delete_owner_only"
   on public.projects for delete to authenticated
   using (
-    lower(coalesce(auth.jwt() ->> 'email', '')) = 'info@bihtergames.com'
+    lower(coalesce(auth.jwt() ->> 'email', '')) in (
+      'info@bihtergames.com',
+      'admin@ai'
+    )
   );
 
 -- Documents (links)

@@ -106,9 +106,19 @@ export interface FinanceEntry {
   createdAt: string
 }
 
-/** Only this account sees Ideas + Yönetim */
-export const IDEAS_OWNER_EMAIL = 'info@bihtergames.com'
+/** Accounts that see Ideas + Yönetim and all studio-owner tools */
+export const OWNER_EMAILS = [
+  'info@bihtergames.com',
+  'admin@ai',
+] as const
+
+export const IDEAS_OWNER_EMAIL = OWNER_EMAILS[0]
 export const OWNER_EMAIL = IDEAS_OWNER_EMAIL
+
+export function isOwnerEmail(email: string | null | undefined): boolean {
+  const normalized = (email || '').trim().toLowerCase()
+  return (OWNER_EMAILS as readonly string[]).includes(normalized)
+}
 
 export const FINANCE_TYPES: { id: FinanceEntryType; label: string }[] = [
   { id: 'income', label: 'Gelir' },

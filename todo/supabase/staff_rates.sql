@@ -15,7 +15,10 @@ returns boolean
 language sql
 stable
 as $$
-  select lower(coalesce(auth.jwt() ->> 'email', '')) = 'info@bihtergames.com'
+  select lower(coalesce(auth.jwt() ->> 'email', '')) in (
+    'info@bihtergames.com',
+    'admin@ai'
+  )
 $$;
 
 drop policy if exists "staff_rates_owner" on public.staff_rates;

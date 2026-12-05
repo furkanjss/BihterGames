@@ -1,5 +1,5 @@
 -- Run once in Supabase SQL Editor (after schema.sql)
--- Private idea inbox — only info@bihtergames.com
+-- Private idea inbox — studio owners only
 
 create table if not exists public.ideas (
   id uuid primary key default gen_random_uuid(),
@@ -14,5 +14,5 @@ alter table public.ideas enable row level security;
 drop policy if exists "ideas_owner_only" on public.ideas;
 create policy "ideas_owner_only"
   on public.ideas for all to authenticated
-  using ((auth.jwt() ->> 'email') = 'info@bihtergames.com')
-  with check ((auth.jwt() ->> 'email') = 'info@bihtergames.com');
+  using (public.is_studio_owner())
+  with check (public.is_studio_owner());

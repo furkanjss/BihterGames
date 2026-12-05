@@ -22,7 +22,7 @@ import type { ProjectStatus, Task } from './types'
 import {
   GAME_AREAS,
   isParkedProjectStatus,
-  OWNER_EMAIL,
+  isOwnerEmail,
   PRIORITIES,
   PROJECT_STATUSES,
   TASK_STATUSES,
@@ -320,8 +320,7 @@ function App() {
     })
   }
 
-  const isOwner =
-    (auth.user?.email || '').toLowerCase() === OWNER_EMAIL.toLowerCase()
+  const isOwner = isOwnerEmail(auth.user?.email)
 
   const gameProjects = studio.projects.filter((p) => p.kind === 'game')
   const otherProjects = studio.projects.filter((p) => p.kind !== 'game')

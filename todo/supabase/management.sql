@@ -30,7 +30,7 @@ where not exists (
   select 1 from public.important_links where title = 'GitHub push kuralları'
 );
 
--- ——— Finance / Yönetim (info@ only) ———
+-- ——— Finance / Yönetim (studio owners only) ———
 create table if not exists public.finance_entries (
   id uuid primary key default gen_random_uuid(),
   entry_type text not null check (entry_type in ('income', 'expense', 'payroll')),
@@ -53,5 +53,5 @@ alter table public.finance_entries enable row level security;
 drop policy if exists "finance_owner_only" on public.finance_entries;
 create policy "finance_owner_only"
   on public.finance_entries for all to authenticated
-  using ((auth.jwt() ->> 'email') = 'info@bihtergames.com')
-  with check ((auth.jwt() ->> 'email') = 'info@bihtergames.com');
+  using (public.is_studio_owner())
+  with check (public.is_studio_owner());

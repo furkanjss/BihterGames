@@ -45,7 +45,8 @@ export function LoginView({
             <label>
               E-posta
               <input
-                type="email"
+                type="text"
+                inputMode="email"
                 autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
