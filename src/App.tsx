@@ -1,8 +1,58 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
 const LINKEDIN_URL = 'https://www.linkedin.com/company/bihtergames/'
 const EMAIL = 'info@bihtergames.com'
+
+const GAMES = [
+  {
+    title: 'Blind Taxi',
+    steamAppId: '5666480',
+    release: 'Coming February 4, 2027',
+    tag: 'Online Co-op',
+    blurb:
+      'One of you is a blind driver, the other a co-pilot. Pick up passengers, shout directions, and try to finish the shift with money left in your pocket.',
+  },
+] as const
+
+const STEAM_WIDGET_WIDTH = 646
+const STEAM_WIDGET_HEIGHT = 190
+
+function SteamWidget({ appId, title }: { appId: string; title: string }) {
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(1)
+
+  useEffect(() => {
+    const el = wrapRef.current
+    if (!el) return
+
+    const update = () => {
+      setScale(Math.min(1, el.clientWidth / STEAM_WIDGET_WIDTH))
+    }
+
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div
+      ref={wrapRef}
+      className="steam-widget"
+      style={{ height: STEAM_WIDGET_HEIGHT * scale }}
+    >
+      <iframe
+        src={`https://store.steampowered.com/widget/${appId}/`}
+        title={`${title} on Steam`}
+        loading="lazy"
+        width={STEAM_WIDGET_WIDTH}
+        height={STEAM_WIDGET_HEIGHT}
+        style={{ transform: `scale(${scale})` }}
+      />
+    </div>
+  )
+}
 
 function App() {
   const [scrolled, setScrolled] = useState(false)
@@ -124,11 +174,26 @@ function App() {
         <section className="games" id="games">
           <div className="section-head" data-reveal>
             <p className="eyebrow">Games</p>
-            <h2>In the works</h2>
+            <h2>Our first title</h2>
             <p className="lede">
-              Our first titles are taking shape. More announcements soon.
+              Blind Taxi is coming to Steam. Wishlist it, then keep an eye
+              out — more games are on the way.
             </p>
           </div>
+
+          <ul className="games__list">
+            {GAMES.map((game) => (
+              <li key={game.steamAppId} className="game-card" data-reveal>
+                <div className="game-card__meta">
+                  <p className="eyebrow">{game.tag}</p>
+                  <h3>{game.title}</h3>
+                  <p className="game-card__release">{game.release}</p>
+                  <p className="game-card__blurb">{game.blurb}</p>
+                </div>
+                <SteamWidget appId={game.steamAppId} title={game.title} />
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="studio" id="studio">

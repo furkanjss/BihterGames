@@ -266,6 +266,68 @@
   margin: 0 auto;
 }
 
+.games__list {
+  list-style: none;
+  display: grid;
+  gap: 2rem;
+}
+
+.game-card {
+  display: grid;
+  gap: 1.35rem;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse 70% 80% at 0% 0%, rgba(200, 255, 46, 0.08), transparent 55%),
+    var(--ink-soft);
+}
+
+.game-card__meta {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.game-card h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.game-card__release {
+  color: var(--lime);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.game-card__blurb {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  font-weight: 300;
+  max-width: 40rem;
+  margin-top: 0.35rem;
+}
+
+.steam-widget {
+  width: min(100%, 646px);
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: #1b2838;
+}
+
+.steam-widget iframe {
+  display: block;
+  width: 646px;
+  height: 190px;
+  border: 0;
+  transform-origin: top left;
+}
+
 /* ——— Studio ——— */
 .studio {
   display: grid;
