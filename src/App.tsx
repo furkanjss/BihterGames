@@ -12,6 +12,16 @@ const GAMES = [
     tag: 'Online Co-op',
     blurb:
       'One of you is a blind driver, the other a co-pilot. Pick up passengers, shout directions, and try to finish the shift with money left in your pocket.',
+    // Media & Creators — add a new entry per creator video.
+    // format: 'short' for YouTube Shorts (9:16), 'video' for regular videos (16:9).
+    creators: [
+      {
+        youtubeId: '_rh98rpL2H8',
+        format: 'short',
+        name: 'Keyonas',
+        url: 'https://keyonas.com',
+      },
+    ],
   },
 ] as const
 
@@ -191,6 +201,35 @@ function App() {
                   <p className="game-card__blurb">{game.blurb}</p>
                 </div>
                 <SteamWidget appId={game.steamAppId} title={game.title} />
+                {game.creators.length > 0 && (
+                  <div className="creators">
+                    <p className="eyebrow">Media &amp; Creators</p>
+                    <ul className="creators__grid">
+                      {game.creators.map((c) => (
+                        <li key={c.youtubeId} className="creator">
+                          <div
+                            className={`creator__frame${c.format === 'short' ? ' creator__frame--short' : ''}`}
+                          >
+                            <iframe
+                              src={`https://www.youtube-nocookie.com/embed/${c.youtubeId}`}
+                              title={`${game.title} video by ${c.name}`}
+                              loading="lazy"
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                              referrerPolicy="strict-origin-when-cross-origin"
+                              allowFullScreen
+                            />
+                          </div>
+                          <p className="creator__credit">
+                            Content by{' '}
+                            <a href={c.url} target="_blank" rel="noopener">
+                              {c.name}
+                            </a>
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
