@@ -25,6 +25,9 @@ const GAMES = [
   },
 ] as const
 
+// Set to true to show the Media & Creators block on game cards again.
+const SHOW_CREATORS = false
+
 const STEAM_WIDGET_WIDTH = 646
 const STEAM_WIDGET_HEIGHT = 190
 
@@ -201,7 +204,7 @@ function App() {
                   <p className="game-card__blurb">{game.blurb}</p>
                 </div>
                 <SteamWidget appId={game.steamAppId} title={game.title} />
-                {game.creators.length > 0 && (
+                {SHOW_CREATORS && game.creators.length > 0 && (
                   <div className="creators">
                     <p className="eyebrow">Media &amp; Creators</p>
                     <ul className="creators__grid">
