@@ -26,7 +26,7 @@ const GAMES = [
 ] as const
 
 // Set to true to show the Media & Creators block on game cards again.
-const SHOW_CREATORS = false
+const SHOW_CREATORS = true
 
 const STEAM_WIDGET_WIDTH = 646
 const STEAM_WIDGET_HEIGHT = 190
