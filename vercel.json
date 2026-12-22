@@ -7,7 +7,17 @@
     },
     {
       "source": "/blindtaxi",
-      "destination": "/blindtaxi/",
+      "destination": "/#games",
+      "permanent": true
+    },
+    {
+      "source": "/blindtaxi/",
+      "destination": "/#games",
+      "permanent": true
+    },
+    {
+      "source": "/blindtaxi/index.html",
+      "destination": "/#games",
       "permanent": true
     },
     {
